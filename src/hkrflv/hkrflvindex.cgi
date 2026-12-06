@@ -990,6 +990,7 @@ if( $posttext ne '' && $username_me ne '' )
             <style>
                 body {
                     text-align: center;
+                    background-color: #000000;
                 }
             </style>
         </head>
@@ -1045,6 +1046,7 @@ if( $postid ne '' && $username_me ne '' )
             <style>
                 body {
                     text-align: center;
+                    background-color: #000000;
                 }
             </style>
         </head>
