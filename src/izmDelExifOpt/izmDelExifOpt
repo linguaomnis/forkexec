@@ -1,0 +1,37 @@
+#!/bin/bash
+
+PROGNAME=$(basename $0);
+FPATH=$1;
+ORIENT="";
+
+function _usage ()
+{
+cat <<DOC
+convert in.jpg `${PROGNAME} in.jpg` out.jpg
+DOC
+}
+
+if [[ ! -r "${FPATH}" ]]; then
+    echo "error : cannot open : ${FPATH}" >&2;
+    exit 1;
+fi
+
+ORIENT=$( identify -format '%[EXIF:Orientation]' "${FPATH}" 2>/dev/null );
+
+case "${ORIENT}" in
+3)
+    echo "-strip -rotate -180";
+    ;;
+6)
+    echo "-strip -rotate -270";
+    ;;
+8)
+    echo "-strip -rotate -90";
+    ;;
+*)
+    echo "-strip";
+    ;;
+esac
+
+exit 0;
+
